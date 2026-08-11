@@ -20,7 +20,7 @@
                         type="text" 
                         id="function-input" 
                         class="function-input" 
-                        placeholder="Ex: x^2, sin(x), 1/x" 
+                        placeholder="f(x) = ..." 
                         value="x^2"
                         autocomplete="off"
                     >
@@ -40,8 +40,8 @@
                     <button class="helper-btn" data-insert="exp()">exp()</button>
                     <button class="helper-btn" data-insert="sqrt()">√()</button>
                     <button class="helper-btn" data-insert="abs()">| |</button>
-                    <button class="helper-btn" data-insert="^2">²</button>
-                    <button class="helper-btn" data-insert="^3">³</button>
+                    <button class="helper-btn" data-insert="^2">x²</button>
+                    <button class="helper-btn" data-insert="^3">x³</button>
                     <button class="helper-btn" data-insert="pi">π</button>
                 </div>
             </div>
@@ -55,14 +55,14 @@
             <div class="examples">
                 <h3>Exemples :</h3>
                 <div class="example-buttons">
-                    <button class="example-btn" data-fn="x^2">x^2</button>
+                    <button class="example-btn" data-fn="x^2">x²</button>
                     <button class="example-btn" data-fn="sin(x)">sin(x)</button>
                     <button class="example-btn" data-fn="cos(x)">cos(x)</button>
-                    <button class="example-btn" data-fn="x^3 - 2*x">x^3 - 2x</button>
+                    <button class="example-btn" data-fn="x^3 - 2*x">x³ - 2x</button>
                     <button class="example-btn" data-fn="1/x">1/x</button>
-                    <button class="example-btn" data-fn="sqrt(x)">sqrt(x)</button>
-                    <button class="example-btn" data-fn="abs(x)">abs(x)</button>
-                    <button class="example-btn" data-fn="exp(x)">exp(x)</button>
+                    <button class="example-btn" data-fn="sqrt(x)">√x</button>
+                    <button class="example-btn" data-fn="abs(x)">|x|</button>
+                    <button class="example-btn" data-fn="exp(x)">eˣ</button>
                     <button class="example-btn" data-fn="log(x)">log(x)</button>
                 </div>
             </div>
@@ -74,7 +74,7 @@
     </div>
     
     <!-- Charger function-plot via CDN -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/function-plot/1.3.0/function-plot.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/function-plot@1.25.4/dist/function-plot.min.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
