@@ -46,15 +46,20 @@ function plot() {
     }
     
     clearError();
+    showLoading();
     
     // Verifier que functionPlot est disponible
     if (typeof functionPlot !== 'function') {
-        showError('La bibliotheque function-plot ne est pas chargee. Veuillez recharger la page.');
+        hideLoading();
+        showError('La bibliotheque function-plot n\'est pas chargee. Veuillez recharger la page.');
         console.error('functionPlot is not defined');
         return;
     }
     
     try {
+        // Effacer le graphe précédent
+        clearGraph();
+        
         const config = { ...DEFAULT_CONFIG };
         config.data = [{
             fn: fn,
@@ -62,11 +67,57 @@ function plot() {
             nSamples: 1000
         }];
         
-        functionPlot(config);
+        // Stocker l'instance du graphe
+        currentPlot = functionPlot(config);
+        
+        // Mettre à jour le statut
+        updateStatus(`Fonction: ${fn}`);
+        
     } catch (error) {
         showError(`Erreur dans la fonction : ${error.message}`);
         console.error('Erreur function-plot:', error);
+    } finally {
+        hideLoading();
     }
+}
+
+// Variable pour stocker l'instance du graphe
+let currentPlot = null;
+
+// Fonction pour afficher le loading
+function showLoading() {
+    document.getElementById('loading-overlay').classList.add('show');
+    updateStatus('Tracage en cours...');
+}
+
+// Fonction pour masquer le loading
+function hideLoading() {
+    document.getElementById('loading-overlay').classList.remove('show');
+    updateStatus('Prêt');
+}
+
+// Fonction pour mettre à jour le statut
+function updateStatus(message) {
+    document.getElementById('status-message').textContent = message;
+}
+
+// Fonction pour mettre à jour les coordonnées
+function updateCoordinates(x, y) {
+    if (x !== undefined && y !== undefined) {
+        document.getElementById('coordinates').textContent = `x: ${x.toFixed(3)}, y: ${y.toFixed(3)}`;
+    } else {
+        document.getElementById('coordinates').textContent = '';
+    }
+}
+
+// Fonction pour effacer le graphe
+function clearGraph() {
+    if (currentPlot) {
+        currentPlot.remove();
+        currentPlot = null;
+    }
+    updateCoordinates();
+    updateStatus('Graphe effacé');
 }
 
 // Fonction pour reinitialiser le graphe
@@ -188,21 +239,33 @@ function hideAutocompleteSuggestions() {
 
 // Initialisation au chargement de la page
 document.addEventListener('DOMContentLoaded', () => {
+    const input = document.getElementById('function-input');
+    
+    // Auto-focus sur l'input
+    input.focus();
+    
+    // Sélectionner tout le texte au focus
+    input.addEventListener('focus', () => {
+        input.select();
+    });
+    
     // Bouton Tracer
     document.getElementById('plot-button').addEventListener('click', plot);
+    
+    // Bouton Effacer
+    document.getElementById('clear-button').addEventListener('click', clearGraph);
     
     // Bouton Reinitialiser
     document.getElementById('reset-button').addEventListener('click', resetGraph);
     
     // Tracer avec la touche Entrer
-    document.getElementById('function-input').addEventListener('keypress', (e) => {
+    input.addEventListener('keypress', (e) => {
         if (e.key === 'Enter') {
             plot();
         }
     });
     
     // Autocompletion - écouteurs d'événements
-    const input = document.getElementById('function-input');
     input.addEventListener('input', handleInputChange);
     input.addEventListener('keydown', (e) => {
         // Masquer les suggestions si on appuie sur Echap
@@ -217,6 +280,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 insertAtCursor(suggestions[0].textContent);
             }
         }
+        // Masquer les suggestions avec les flèches
+        if (e.key === 'ArrowUp' || e.key === 'ArrowDown' || e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+            hideAutocompleteSuggestions();
+        }
     });
     
     // Masquer les suggestions quand on clique ailleurs
@@ -230,6 +297,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.helper-btn').forEach(btn => {
         btn.addEventListener('click', () => {
             insertAtCursor(btn.dataset.insert);
+            input.focus();
         });
     });
     
@@ -238,6 +306,7 @@ document.addEventListener('DOMContentLoaded', () => {
         btn.addEventListener('click', () => {
             const fn = btn.dataset.fn;
             loadExample(fn);
+            input.focus();
         });
     });
     
