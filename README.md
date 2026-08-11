@@ -18,7 +18,7 @@ Un site statique qui permet de visualiser des fonctions mathematiques comme :
 ### Option 1 : Utilisation locale
 1. Clonez ce depot :
    ```bash
-   git clone https://github.com/votre-utilisateur/maths.git
+   git clone https://github.com/flammeduciel/maths.git
    cd maths
    ```
 2. Ouvrez `index.html` dans votre navigateur.
@@ -26,7 +26,7 @@ Un site statique qui permet de visualiser des fonctions mathematiques comme :
 ### Option 2 : Via GitHub Pages
 Le projet est deploye automatiquement sur GitHub Pages. Vous pouvez y acceder via :
 ```
-https://votre-utilisateur.github.io/maths/
+https://flammeduciel.github.io/maths/
 ```
 
 ## 🛠 Technologies utilisees

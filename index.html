@@ -14,70 +14,46 @@
         </header>
         
         <main>
-            <div class="control-panel">
-                <div class="input-group">
-                    <label for="function-input" class="input-label">f(x) =</label>
-                    <div class="input-with-suggestions">
-                        <input 
-                            type="text" 
-                            id="function-input" 
-                            class="function-input" 
-                            placeholder="Entrez votre fonction..." 
-                            value="x^2"
-                            autocomplete="off"
-                            spellcheck="false"
-                        >
-                        <div class="autocomplete-suggestions" id="autocomplete-suggestions"></div>
-                    </div>
+            <div class="input-section">
+                <div class="input-with-suggestions">
+                    <input 
+                        type="text" 
+                        id="function-input" 
+                        class="function-input" 
+                        placeholder="f(x) = ..." 
+                        value="x^2"
+                        autocomplete="off"
+                    >
+                    <div class="autocomplete-suggestions" id="autocomplete-suggestions"></div>
                 </div>
-                
-                <div class="action-buttons">
-                    <button id="plot-button" class="btn btn-primary">
-                        <span class="btn-icon">→</span> Tracer
-                    </button>
-                    <button id="clear-button" class="btn btn-secondary">Effacer</button>
-                    <button id="reset-button" class="btn btn-secondary">Réinitialiser</button>
-                </div>
-                
-                <div class="math-helper">
-                    <span class="helper-label">Fonctions :</span>
-                    <div class="helper-buttons">
-                        <button class="helper-btn" data-insert="sin()" title="Sinus">sin()</button>
-                        <button class="helper-btn" data-insert="cos()" title="Cosinus">cos()</button>
-                        <button class="helper-btn" data-insert="tan()" title="Tangente">tan()</button>
-                        <button class="helper-btn" data-insert="asin()" title="Arc Sinus">asin()</button>
-                        <button class="helper-btn" data-insert="acos()" title="Arc Cosinus">acos()</button>
-                        <button class="helper-btn" data-insert="atan()" title="Arc Tangente">atan()</button>
-                        <button class="helper-btn" data-insert="log()" title="Logarithme">log()</button>
-                        <button class="helper-btn" data-insert="ln()" title="Logarithme naturel">ln()</button>
-                        <button class="helper-btn" data-insert="exp()" title="Exponentielle">exp()</button>
-                        <button class="helper-btn" data-insert="sqrt()" title="Racine carrée">√()</button>
-                        <button class="helper-btn" data-insert="abs()" title="Valeur absolue">| |</button>
-                        <button class="helper-btn" data-insert="^2" title="Carré">x²</button>
-                        <button class="helper-btn" data-insert="^3" title="Cube">x³</button>
-                        <button class="helper-btn" data-insert="pi" title="Pi">π</button>
-                        <button class="helper-btn" data-insert="e" title="e (constante)">e</button>
-                    </div>
-                </div>
-                
-                <div class="status-bar" id="status-bar">
-                    <span class="status-message" id="status-message">Prêt</span>
-                    <span class="coordinates" id="coordinates"></span>
+                <button id="plot-button" class="btn">Tracer</button>
+                <button id="reset-button" class="btn btn-secondary">Reinitialiser</button>
+            </div>
+            
+            <div class="math-helper">
+                <h3>Fonctions :</h3>
+                <div class="helper-buttons">
+                    <button class="helper-btn" data-insert="sin()">sin()</button>
+                    <button class="helper-btn" data-insert="cos()">cos()</button>
+                    <button class="helper-btn" data-insert="tan()">tan()</button>
+                    <button class="helper-btn" data-insert="log()">log()</button>
+                    <button class="helper-btn" data-insert="exp()">exp()</button>
+                    <button class="helper-btn" data-insert="sqrt()">√()</button>
+                    <button class="helper-btn" data-insert="abs()">| |</button>
+                    <button class="helper-btn" data-insert="^2">x²</button>
+                    <button class="helper-btn" data-insert="^3">x³</button>
+                    <button class="helper-btn" data-insert="pi">π</button>
                 </div>
             </div>
             
-            <div class="graph-section">
-                <div class="graph-container">
-                    <div class="loading-overlay" id="loading-overlay">
-                        <div class="loading-spinner"></div>
-                    </div>
-                    <div id="graph"></div>
-                </div>
-                <div class="error-message" id="error-message"></div>
+            <div class="error-message" id="error-message"></div>
+            
+            <div class="graph-container">
+                <div id="graph"></div>
             </div>
             
             <div class="examples">
-                <h3>Exemples rapides :</h3>
+                <h3>Exemples :</h3>
                 <div class="example-buttons">
                     <button class="example-btn" data-fn="x^2">x²</button>
                     <button class="example-btn" data-fn="sin(x)">sin(x)</button>
@@ -88,13 +64,12 @@
                     <button class="example-btn" data-fn="abs(x)">|x|</button>
                     <button class="example-btn" data-fn="exp(x)">eˣ</button>
                     <button class="example-btn" data-fn="log(x)">log(x)</button>
-                    <button class="example-btn" data-fn="tan(x)">tan(x)</button>
                 </div>
             </div>
         </main>
         
         <footer>
-            <p>Projet open source - Math Grapher v1.0</p>
+            <p>Projet open source</p>
         </footer>
     </div>
     
