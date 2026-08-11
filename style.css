@@ -61,6 +61,40 @@ header h1 {
     border-color: #666666;
 }
 
+.input-with-suggestions {
+    position: relative;
+    flex: 1;
+    min-width: 200px;
+}
+
+.autocomplete-suggestions {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: #ffffff;
+    border: 1px solid #000000;
+    border-top: none;
+    max-height: 150px;
+    overflow-y: auto;
+    display: none;
+    z-index: 1000;
+}
+
+.autocomplete-suggestions.show {
+    display: block;
+}
+
+.autocomplete-suggestions div {
+    padding: 0.4rem 0.5rem;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.autocomplete-suggestions div:hover {
+    background-color: #f0f0f0;
+}
+
 .btn {
     padding: 0.5rem 1rem;
     font-size: 1rem;
@@ -112,6 +146,36 @@ header h1 {
     min-height: 400px;
 }
 
+/* Math Helper */
+.math-helper {
+    margin-bottom: 1.5rem;
+}
+
+.math-helper h3 {
+    margin-bottom: 0.5rem;
+    color: #000000;
+    font-size: 0.9rem;
+}
+
+.helper-buttons {
+    display: flex;
+    gap: 0.3rem;
+    flex-wrap: wrap;
+}
+
+.helper-btn {
+    padding: 0.3rem 0.6rem;
+    font-size: 0.8rem;
+    background-color: #ffffff;
+    color: #000000;
+    border: 1px solid #000000;
+    cursor: pointer;
+}
+
+.helper-btn:hover {
+    background-color: #f0f0f0;
+}
+
 /* Examples */
 .examples {
     text-align: center;
@@ -155,18 +219,43 @@ footer {
 }
 
 /* Responsive */
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
     .container {
         padding: 0.75rem;
     }
     
+    .input-section {
+        flex-wrap: wrap;
+    }
+    
+    .input-with-suggestions {
+        width: 100%;
+        order: 1;
+    }
+    
+    .btn {
+        flex: 1;
+        min-width: 120px;
+    }
+}
+
+@media (max-width: 768px) {
     header h1 {
         font-size: 1.5rem;
+    }
+    
+    .subtitle {
+        font-size: 0.95rem;
     }
     
     .input-section {
         flex-direction: column;
         align-items: stretch;
+    }
+    
+    .input-with-suggestions {
+        width: 100%;
+        order: 0;
     }
     
     .btn {
@@ -180,9 +269,25 @@ footer {
     .function-input {
         width: 100%;
     }
+    
+    .helper-buttons {
+        justify-content: center;
+    }
 }
 
 @media (max-width: 480px) {
+    .container {
+        padding: 0.5rem;
+    }
+    
+    header h1 {
+        font-size: 1.3rem;
+    }
+    
+    .subtitle {
+        font-size: 0.85rem;
+    }
+    
     .example-buttons {
         flex-direction: column;
         align-items: center;
@@ -193,11 +298,17 @@ footer {
         margin-bottom: 0.3rem;
     }
     
-    header h1 {
-        font-size: 1.3rem;
+    .helper-buttons {
+        flex-direction: column;
+        align-items: center;
     }
     
-    .subtitle {
-        font-size: 0.9rem;
+    .helper-btn {
+        width: 100%;
+        margin-bottom: 0.3rem;
+    }
+    
+    #graph {
+        height: 300px;
     }
 }

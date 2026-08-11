@@ -15,15 +15,35 @@
         
         <main>
             <div class="input-section">
-                <input 
-                    type="text" 
-                    id="function-input" 
-                    class="function-input" 
-                    placeholder="Ex: x^2, sin(x), 1/x" 
-                    value="x^2"
-                >
+                <div class="input-with-suggestions">
+                    <input 
+                        type="text" 
+                        id="function-input" 
+                        class="function-input" 
+                        placeholder="Ex: x^2, sin(x), 1/x" 
+                        value="x^2"
+                        autocomplete="off"
+                    >
+                    <div class="autocomplete-suggestions" id="autocomplete-suggestions"></div>
+                </div>
                 <button id="plot-button" class="btn">Tracer</button>
                 <button id="reset-button" class="btn btn-secondary">Reinitialiser</button>
+            </div>
+            
+            <div class="math-helper">
+                <h3>Fonctions :</h3>
+                <div class="helper-buttons">
+                    <button class="helper-btn" data-insert="sin()">sin()</button>
+                    <button class="helper-btn" data-insert="cos()">cos()</button>
+                    <button class="helper-btn" data-insert="tan()">tan()</button>
+                    <button class="helper-btn" data-insert="log()">log()</button>
+                    <button class="helper-btn" data-insert="exp()">exp()</button>
+                    <button class="helper-btn" data-insert="sqrt()">√()</button>
+                    <button class="helper-btn" data-insert="abs()">| |</button>
+                    <button class="helper-btn" data-insert="^2">²</button>
+                    <button class="helper-btn" data-insert="^3">³</button>
+                    <button class="helper-btn" data-insert="pi">π</button>
+                </div>
             </div>
             
             <div class="error-message" id="error-message"></div>

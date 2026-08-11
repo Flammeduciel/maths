@@ -58,7 +58,7 @@ function plot() {
         const config = { ...DEFAULT_CONFIG };
         config.data = [{
             fn: fn,
-            color: '#000000',
+            color: '#FF0000',
             nSamples: 1000
         }];
         
@@ -83,6 +83,109 @@ function loadExample(functionText) {
     plot();
 }
 
+// Liste des fonctions pour l'autocompletion
+const mathFunctions = [
+    'sin(', 'cos(', 'tan(', 'asin(', 'acos(', 'atan(',
+    'sinh(', 'cosh(', 'tanh(',
+    'log(', 'ln(', 'exp(',
+    'sqrt(', 'abs(', 'floor(', 'ceil(',
+    'pow(', 'min(', 'max(',
+    'pi', 'e'
+];
+
+// Liste des opérateurs et constantes pour l'autocompletion
+const mathSymbols = [
+    '^', '*', '/', '+', '-',
+    '(', ')',
+    ',',
+    'x'
+];
+
+// Fonction pour afficher les suggestions d'autocompletion
+function showAutocompleteSuggestions(filtered) {
+    const suggestionsContainer = document.getElementById('autocomplete-suggestions');
+    suggestionsContainer.innerHTML = '';
+    
+    if (filtered.length === 0) {
+        suggestionsContainer.classList.remove('show');
+        return;
+    }
+    
+    filtered.forEach(item => {
+        const div = document.createElement('div');
+        div.textContent = item;
+        div.addEventListener('click', () => {
+            insertAtCursor(item);
+            suggestionsContainer.classList.remove('show');
+        });
+        suggestionsContainer.appendChild(div);
+    });
+    
+    suggestionsContainer.classList.add('show');
+}
+
+// Fonction pour obtenir la position du curseur
+function getCursorPosition(input) {
+    return input.selectionStart;
+}
+
+// Fonction pour insérer du texte à la position du curseur
+function insertAtCursor(text) {
+    const input = document.getElementById('function-input');
+    const start = input.selectionStart;
+    const end = input.selectionEnd;
+    const value = input.value;
+    
+    input.value = value.substring(0, start) + text + value.substring(end);
+    input.selectionStart = input.selectionEnd = start + text.length;
+    input.focus();
+    
+    // Recalculer les suggestions
+    handleInputChange();
+}
+
+// Fonction pour gérer les changements dans l'input
+function handleInputChange() {
+    const input = document.getElementById('function-input');
+    const text = input.value.substring(0, getCursorPosition(input));
+    
+    // Trouver le dernier mot (après le dernier espace ou opérateur)
+    const lastSpace = Math.max(
+        text.lastIndexOf(' '),
+        text.lastIndexOf('+'),
+        text.lastIndexOf('-'),
+        text.lastIndexOf('*'),
+        text.lastIndexOf('/'),
+        text.lastIndexOf('('),
+        text.lastIndexOf(')'),
+        text.lastIndexOf(','),
+        -1
+    );
+    
+    const currentWord = text.substring(lastSpace + 1).toLowerCase();
+    
+    // Filtrer les suggestions
+    const filtered = mathFunctions.filter(func => 
+        func.toLowerCase().includes(currentWord)
+    );
+    
+    // Ajouter les symboles si le mot est court
+    if (currentWord.length <= 1) {
+        mathSymbols.forEach(symbol => {
+            if (symbol.toLowerCase().includes(currentWord) && !filtered.includes(symbol)) {
+                filtered.push(symbol);
+            }
+        });
+    }
+    
+    showAutocompleteSuggestions(filtered);
+}
+
+// Fonction pour masquer les suggestions
+function hideAutocompleteSuggestions() {
+    document.getElementById('autocomplete-suggestions').classList.remove('show');
+}
+
 // Initialisation au chargement de la page
 document.addEventListener('DOMContentLoaded', () => {
     // Bouton Tracer
@@ -96,6 +199,38 @@ document.addEventListener('DOMContentLoaded', () => {
         if (e.key === 'Enter') {
             plot();
         }
+    });
+    
+    // Autocompletion - écouteurs d'événements
+    const input = document.getElementById('function-input');
+    input.addEventListener('input', handleInputChange);
+    input.addEventListener('keydown', (e) => {
+        // Masquer les suggestions si on appuie sur Echap
+        if (e.key === 'Escape') {
+            hideAutocompleteSuggestions();
+        }
+        // Accepter la suggestion avec Tab
+        if (e.key === 'Tab') {
+            e.preventDefault();
+            const suggestions = document.querySelectorAll('#autocomplete-suggestions div');
+            if (suggestions.length > 0) {
+                insertAtCursor(suggestions[0].textContent);
+            }
+        }
+    });
+    
+    // Masquer les suggestions quand on clique ailleurs
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('.input-with-suggestions')) {
+            hideAutocompleteSuggestions();
+        }
+    });
+    
+    // Helper buttons - insérer les fonctions
+    document.querySelectorAll('.helper-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            insertAtCursor(btn.dataset.insert);
+        });
     });
     
     // Boutons d'exemples
