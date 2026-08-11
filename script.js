@@ -47,11 +47,18 @@ function plot() {
     
     clearError();
     
+    // Verifier que functionPlot est disponible
+    if (typeof functionPlot !== 'function') {
+        showError('La bibliotheque function-plot ne est pas chargee. Veuillez recharger la page.');
+        console.error('functionPlot is not defined');
+        return;
+    }
+    
     try {
         const config = { ...DEFAULT_CONFIG };
         config.data = [{
             fn: fn,
-            color: '#4a6bff',
+            color: '#000000',
             nSamples: 1000
         }];
         
